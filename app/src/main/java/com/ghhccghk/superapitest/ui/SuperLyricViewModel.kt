@@ -1,6 +1,8 @@
 package com.ghhccghk.superapitest.ui
 
 import android.app.Application
+import android.util.Log
+import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
 import com.hchen.superlyricapi.ISuperLyric
 import com.hchen.superlyricapi.SuperLyricData
@@ -11,6 +13,7 @@ class SuperLyricViewModel(
     application: Application
 ) : AndroidViewModel(application) {
 
+    private val TAG: String = "SuperLyricView"
     private val context = application
 
     private val _lyric = MutableStateFlow("暂无歌词")
@@ -44,15 +47,25 @@ class SuperLyricViewModel(
 
     fun register() {
         if (!_registered.value) {
-            SuperLyricTool.registerSuperLyric(context, iSuperLyric)
-            _registered.value = true
+            runCatching {
+                SuperLyricTool.registerSuperLyric(context, iSuperLyric)
+                _registered.value = true
+            }.onFailure { e ->
+                Log.e(TAG, "register SuperLyricTool failed: ${e.message}",e)
+                Toast.makeText(context,"register SuperLyricTool failed: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
     fun unregister() {
         if (_registered.value) {
-            SuperLyricTool.unregisterSuperLyric(context, iSuperLyric)
-            _registered.value = false
+            runCatching {
+                SuperLyricTool.unregisterSuperLyric(context, iSuperLyric)
+                _registered.value = false
+            }.onFailure { e ->
+                Log.e(TAG, "unregister SuperLyricTool failed: ${e.message}",e)
+                Toast.makeText(context,"unregister SuperLyricTool failed: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

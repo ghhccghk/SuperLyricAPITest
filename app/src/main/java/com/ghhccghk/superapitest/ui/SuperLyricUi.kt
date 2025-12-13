@@ -6,6 +6,7 @@ import android.util.Base64
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,22 +55,27 @@ object SuperLyricUi {
                         .padding(padding)
                         .padding(16.dp)
                 ) {
-
-                   if (base64Icon.isNotEmpty()) {
-                        val base64 = base64Icon
-                        val bytes = Base64.decode(base64, Base64.DEFAULT)
-                        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                        Text("🎵 当前图标", style = MaterialTheme.typography.titleLarge)
-
-                        Image(bitmap = bitmap.asImageBitmap(), contentDescription = null)
+                    if (base64Icon.isNotEmpty()) {
+                        Row {
+                            Text("当前图标:", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(end = 3.dp))
+                            val base64 = base64Icon
+                            val bytes = Base64.decode(base64, Base64.DEFAULT)
+                            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                            Image(bitmap = bitmap.asImageBitmap(), contentDescription = null)
+                        }
                     }
-
-                    Text("🎵 当前歌词", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        text = lyric,
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
+                    Row {
+                        Text(
+                            text = "当前歌词:",
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(end = 3.dp,top = 8.dp)
+                        )
+                        Text(
+                            text = lyric,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
 
                     if (translation.isNotEmpty()) {
                         Text(
